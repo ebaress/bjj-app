@@ -1,4 +1,5 @@
-import { supabase } from '../../services/supabase';
+import { demoMode, supabase } from '../../services/supabase';
+import { demoImageUrls, demoPositions } from './demo-positions';
 
 export interface Position {
   id: number;
@@ -29,6 +30,11 @@ export function safeHttpsUrl(value: string | null): string | null {
   }
 }
 
+export function safeImageUrl(value: string | null): string | null {
+  if (value && demoImageUrls.has(value)) return value;
+  return safeHttpsUrl(value);
+}
+
 function client() {
   if (!supabase) throw new Error('Supabase no está configurado.');
   return supabase;
@@ -36,6 +42,12 @@ function client() {
 
 export async function listPositions(search: string, page: number) {
   const from = page * PAGE_SIZE;
+  if (demoMode) {
+    const filtered = demoPositions.filter((position) =>
+      position.name_es.toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es')),
+    );
+    return { positions: filtered.slice(from, from + PAGE_SIZE), total: filtered.length };
+  }
   let query = client()
     .from('positions')
     .select('id,name_es,name_en,name_jp,image,image_thumb,video,tips', { count: 'exact' })
@@ -49,6 +61,7 @@ export async function listPositions(search: string, page: number) {
 }
 
 export async function getPosition(id: number) {
+  if (demoMode) return demoPositions.find((position) => position.id === id) ?? null;
   const { data, error } = await client()
     .from('positions')
     .select('id,name_es,name_en,name_jp,image,image_thumb,video,tips')

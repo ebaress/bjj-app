@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { listPositions, PAGE_SIZE, safeHttpsUrl, type Position } from './positions';
+import { listPositions, PAGE_SIZE, safeImageUrl, type Position } from './positions';
+import { demoMode } from '../../services/supabase';
 
 export function PositionList() {
   const [filter, setFilter] = useState('');
@@ -40,7 +41,7 @@ export function PositionList() {
         <div>
           <p className="eyebrow">CATÁLOGO</p>
           <h1>Posiciones</h1>
-          <p className="muted">Explora las posiciones de tu base de datos.</p>
+          <p className="muted">{demoMode ? 'Explora posiciones de ejemplo con ilustraciones decorativas.' : 'Explora las posiciones de tu base de datos.'}</p>
         </div>
       </div>
       <label htmlFor="position-filter">Buscar por nombre en español</label>
@@ -53,7 +54,7 @@ export function PositionList() {
       ) : (
         <div className="position-grid">
           {positions.map((position) => {
-            const image = safeHttpsUrl(position.image_thumb);
+            const image = safeImageUrl(position.image_thumb);
             return (
               <Link className="position-card" key={position.id} to={`/positions/${position.id}`}>
                 {image && <img src={image} alt="" loading="lazy" />}

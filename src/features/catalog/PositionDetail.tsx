@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getPosition, safeHttpsUrl, validPositionId, type Position } from './positions';
+import { getPosition, safeHttpsUrl, safeImageUrl, validPositionId, type Position } from './positions';
 
 export function PositionDetail() {
   const id = validPositionId(useParams().id);
@@ -25,7 +25,7 @@ export function PositionDetail() {
     return () => { active = false; };
   }, [id]);
 
-  const image = safeHttpsUrl(position?.image ?? null);
+  const image = safeImageUrl(position?.image ?? null);
   const video = safeHttpsUrl(position?.video ?? null);
   return (
     <section>

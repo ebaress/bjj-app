@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Ilustración decorativa de demostración: guardia</title>
+  <rect width="640" height="400" fill="#172554"/>
+  <circle cx="510" cy="85" r="95" fill="#312e81" opacity=".8"/>
+  <path d="M0 315 Q160 245 320 315 T640 315 V400 H0Z" fill="#1e3a8a"/>
+  <path d="M0 345 Q160 275 320 345 T640 345" fill="none" stroke="#818cf8" stroke-width="3" opacity=".55"/>
+  <text x="50" y="185" fill="#c7d2fe" font-family="system-ui,sans-serif" font-size="24" font-weight="700" letter-spacing="3">BJJ · DEMO</text>
+  <text x="50" y="245" fill="#fff" font-family="system-ui,sans-serif" font-size="58" font-weight="800">GUARDIA</text>
+</svg>

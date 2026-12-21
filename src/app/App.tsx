@@ -4,7 +4,23 @@ import { Login } from '../features/auth/Login';
 import { useAuth } from '../features/auth/AuthProvider';
 import { PositionList } from '../features/catalog/PositionList';
 import { PositionDetail } from '../features/catalog/PositionDetail';
-import { supabase } from '../services/supabase';
+import { demoMode, supabase } from '../services/supabase';
+
+function DemoApp() {
+  return (
+    <>
+      <header className="header"><Link className="brand" to="/">BJJ <span>APP</span></Link></header>
+      <main className="container">
+        <p className="demo-notice" role="status"><strong>Modo demostración público.</strong> Datos ficticios e ilustraciones locales; sin inicio de sesión ni conexión a Supabase.</p>
+        <Routes>
+          <Route path="/" element={<PositionList />} />
+          <Route path="/positions/:id" element={<PositionDetail />} />
+          <Route path="*" element={<p>La página solicitada no existe. <Link to="/">Ir al catálogo</Link></p>} />
+        </Routes>
+      </main>
+    </>
+  );
+}
 
 function ProtectedApp() {
   const { user, loading, error: authError } = useAuth();
@@ -43,6 +59,7 @@ function ProtectedApp() {
 }
 
 export function App() {
+  if (demoMode) return <DemoApp />;
   if (!supabase) {
     return (
       <main className="container">

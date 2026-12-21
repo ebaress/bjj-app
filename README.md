@@ -8,6 +8,17 @@ Esta primera entrega es **parcial**. No modifica la base de datos. El editor de 
 
 La aplicación necesita conexión para iniciar sesión y consultar datos. Su configuración PWA permite instalarla en navegadores compatibles, pero no ofrece un catálogo sin conexión.
 
+## Demostración local
+
+Para probar la interfaz sin Supabase:
+
+```sh
+npm ci
+VITE_DEMO_MODE=true npm run dev
+```
+
+La demo muestra 12 posiciones ficticias e ilustraciones decorativas locales, no fotografías ni instrucciones técnicas. Es pública y no requiere ni simula inicio de sesión; no contiene datos reales, guardado ni edición. El modo normal sigue requiriendo autenticación y configuración de Supabase.
+
 ## Desarrollo
 
 Requiere Node.js 22.13+ (o versiones compatibles indicadas en `package.json`) y npm. Instalar dependencias con `npm ci`. Copiar `.env.example` a `.env.local` y establecer la URL y la clave **publicable** de un proyecto Supabase autorizado. Nunca añadir una clave secreta o de servicio al frontend, al repositorio ni a un archivo `VITE_*`. Usar preferentemente un proyecto de prueba dentro de la cuota gratuita.
@@ -23,12 +34,14 @@ La URL base de despliegue puede establecerse al compilar con `VITE_BASE_PATH`, p
 
 ### Publicación manual en GitHub Pages
 
-El workflow `Publicar PWA` solo se ejecuta manualmente. Antes de ejecutarlo, crea en **Settings → Secrets and variables → Actions** estos secretos del repositorio:
+El workflow `Publicar PWA` solo se ejecuta manualmente y permite elegir `demo` (datos locales públicos, sin login) o `real` (Supabase). En **Settings → Pages**, selecciona **GitHub Actions** como fuente. Para `demo` no hacen falta secretos ni configurar Supabase.
+
+Para `real`, crea antes en **Settings → Secrets and variables → Actions** estos secretos del repositorio:
 
 - `VITE_SUPABASE_URL`: URL del proyecto Supabase.
 - `VITE_SUPABASE_PUBLISHABLE_KEY`: clave `sb_publishable_...` o clave `anon` pública del cliente.
 
-No uses nunca `service_role`, `sb_secret_...` ni otra clave secreta en el cliente. Estas credenciales públicas se incorporan al JavaScript publicado: la seguridad de los datos debe estar aplicada mediante RLS y políticas de Storage en Supabase. Tras guardar los dos secretos, ejecuta **Actions → Publicar PWA → Run workflow**. Si la publicación termina correctamente, la URL será `https://ebaress.github.io/bjj-app/`. Comprueba en Supabase el acceso autorizado antes de facilitar esa URL a otras personas.
+No uses nunca `service_role`, `sb_secret_...` ni otra clave secreta en el cliente. Estas credenciales públicas se incorporan al JavaScript publicado: la seguridad de los datos debe estar aplicada mediante RLS y políticas de Storage en Supabase. Ejecuta **Actions → Publicar PWA → Run workflow** y selecciona el modo deseado. Cada publicación sustituye la anterior. Si la publicación termina correctamente, la URL será `https://ebaress.github.io/bjj-app/`. Comprueba en Supabase el acceso autorizado antes de publicar la versión real.
 
 ## Próximos pasos
 

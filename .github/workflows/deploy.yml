@@ -2,6 +2,15 @@ name: Publicar PWA
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Tipo de publicación
+        type: choice
+        required: true
+        default: demo
+        options:
+          - demo
+          - real
 
 permissions:
   contents: read
@@ -26,6 +35,7 @@ jobs:
         with:
           node-version: '22'
       - name: Comprobar configuración protegida
+        if: inputs.mode == 'real'
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
@@ -34,9 +44,17 @@ jobs:
           test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo "::error::Falta el secreto VITE_SUPABASE_PUBLISHABLE_KEY"; exit 1; }
       - name: Instalar dependencias
         run: npm ci
-      - name: Ejecutar pruebas y compilar
+      - name: Compilar demostración con datos locales
+        if: inputs.mode == 'demo'
         env:
           VITE_BASE_PATH: /bjj-app/
+          VITE_DEMO_MODE: 'true'
+        run: npm run check
+      - name: Compilar aplicación con Supabase
+        if: inputs.mode == 'real'
+        env:
+          VITE_BASE_PATH: /bjj-app/
+          VITE_DEMO_MODE: 'false'
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
         run: npm run check

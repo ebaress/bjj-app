@@ -33,6 +33,7 @@ h1 { margin: .25rem 0; font-size: clamp(2rem, 5vw, 3rem); }
 .eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
 .muted { color: #cbd5e1; }
 .error { padding: .85rem; border: 1px solid #f87171; border-radius: .5rem; background: #450a0a; }
+.demo-notice { padding: .85rem; border: 1px solid #fbbf24; border-radius: .5rem; background: #422006; color: #fef3c7; }
 .login { display: grid; min-height: 100dvh; place-items: center; padding: 1.25rem; }
 .login-card { width: min(100%, 28rem); padding: 2rem; background: #1e293b; border-radius: 1rem; }
 .login-card form button { width: 100%; margin-top: 1.5rem; }
