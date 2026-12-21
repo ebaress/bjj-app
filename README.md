@@ -19,7 +19,16 @@ npm run check
 
 La consulta de catálogo espera la tabla existente `positions` con los campos `id`, `name_es`, `name_en`, `name_jp`, `image`, `image_thumb`, `video` y `tips`; su existencia y permisos reales deben verificarse antes de usarla. La búsqueda inicial es por nombre en español.
 
-La URL base de despliegue puede establecerse al compilar con `VITE_BASE_PATH`, por ejemplo `/bjj-app/`. El router usa rutas con `#` para que la recarga funcione en hosts estáticos. El workflow de comprobaciones usa un runner estándar de GitHub en el repositorio público, sin almacenar artefactos ni cachés. No se configura ni ejecuta ningún despliegue automáticamente.
+La URL base de despliegue puede establecerse al compilar con `VITE_BASE_PATH`, por ejemplo `/bjj-app/`. El router usa rutas con `#` para que la recarga funcione en hosts estáticos. El workflow de comprobaciones usa un runner estándar de GitHub en el repositorio público, sin almacenar artefactos ni cachés.
+
+### Publicación manual en GitHub Pages
+
+El workflow `Publicar PWA` solo se ejecuta manualmente. Antes de ejecutarlo, crea en **Settings → Secrets and variables → Actions** estos secretos del repositorio:
+
+- `VITE_SUPABASE_URL`: URL del proyecto Supabase.
+- `VITE_SUPABASE_PUBLISHABLE_KEY`: clave `sb_publishable_...` o clave `anon` pública del cliente.
+
+No uses nunca `service_role`, `sb_secret_...` ni otra clave secreta en el cliente. Estas credenciales públicas se incorporan al JavaScript publicado: la seguridad de los datos debe estar aplicada mediante RLS y políticas de Storage en Supabase. Tras guardar los dos secretos, ejecuta **Actions → Publicar PWA → Run workflow**. Si la publicación termina correctamente, la URL será `https://ebaress.github.io/bjj-app/`. Comprueba en Supabase el acceso autorizado antes de facilitar esa URL a otras personas.
 
 ## Próximos pasos
 
